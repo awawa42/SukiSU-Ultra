@@ -26,7 +26,11 @@
 #include <linux/string.h>
 #include <asm/cacheflush.h>
 #include <linux/module.h>
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 12, 0)
 #include <linux/set_memory.h>
+#else
+#include <asm/cacheflush.h>
+#endif
 #include <linux/export.h>
 #include <linux/slab.h>
 #include <asm/insn.h>
