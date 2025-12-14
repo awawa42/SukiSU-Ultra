@@ -20,7 +20,11 @@
 #include <asm/cacheflush.h>
 #include <linux/module.h>
 #include <linux/vmalloc.h>
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 12, 0)
 #include <linux/set_memory.h>
+#else
+#include <asm/cacheflush.h>
+#endif
 #include <linux/version.h>
 #include <linux/export.h>
 #include <linux/slab.h>
